@@ -1,0 +1,11 @@
+name: mcp
+version: 0.1.0
+
+authors:
+  - shpeckman
+
+description: Client for Model Context Protocol servers over stdio and Streamable HTTP
+
+license: MIT
+
+crystal: ">= 1.23.0-dev"
