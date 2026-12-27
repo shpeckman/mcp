@@ -49,6 +49,16 @@ private def with_http_server(mode : String, intercept = ->(_context : HTTP::Serv
 end
 
 describe MCP::Client do
+  it "starts servers in the directory they ask for" do
+    program = Process.executable_path.not_nil!
+    {"/", "."}.each do |cwd|
+      server = MCP::Server.new("sh", ["-c", %([ "$(pwd -P)" = / ] && exec "$0"), program], env: {"MCP_FAKE_SERVER" => "modern"}, cwd: cwd)
+      client = MCP::Client.new(server, root: cwd == "/" ? Dir.current : "/")
+      client.tools.should_not be_empty
+      client.close
+    end
+  end
+
   {"modern", "legacy", "legacy-exit", "legacy-silent"}.each do |mode|
     it "talks to #{mode} servers over stdio" do
       with_client(fake(mode)) do |client|
