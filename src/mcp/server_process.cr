@@ -31,7 +31,7 @@ class MCP::ServerProcess
   end
 
   protected def self.start(server : Server, root : Path) : ::Process
-    directory = server.cwd.try { |path| root.join(path) } || root
+    directory = server.cwd.try { |path| Path[path].expand(root) } || root
     environment = Guarded::Environment.build(server.env)
     command = server.command || ""
     program = ::Process.find_executable(command, environment["PATH"]?, directory)
