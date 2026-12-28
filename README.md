@@ -10,6 +10,8 @@ dependencies:
     github: shpeckman/mcp
 ```
 
+Needs Crystal 1.19.0 or newer.
+
 ## Quick start
 
 ```crystal
